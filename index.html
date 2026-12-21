@@ -317,7 +317,7 @@ document.addEventListener("keydown",function(e){
  if(e.key===" "){e.preventDefault();show(i+1)}});
 window.addEventListener("resize",fit);
 function fromHash(){var m=/^#(\d+)$/.exec(location.hash);if(m){show(Number(m[1])-1)}}
-function boot(){fit();fromHash()}
+function boot(){fit();if(!/^#\d+$/.test(location.hash)){show(0)}else{fromHash()}}
 window.addEventListener("load",boot);
 window.addEventListener("hashchange",fromHash);
 })();</script></body></html>
