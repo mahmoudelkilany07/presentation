@@ -192,13 +192,31 @@ main:after{content:"";position:absolute;inset:0;background-image:var(--grain);op
   .foot{font-size:11px;flex-wrap:wrap;gap:4px 14px}
   .foot .ltr{font-size:10.5px}
 }
-</style></head><body><div id="deck"><div class="bar"><div class="grp"><span class="count"><b id="cur">1</b> / 7</span></div><div class="grp"><button id="pv">السابق</button><button id="nx">التالي</button></div></div><div class="stage"><div class="wrap" id="wrap"><div class="inner"><main class="cover">
+
+/* ---- screen 2: the five minutes ---- */
+.fm{padding:46px 64px 26px}
+.fm .lead{margin:26px 0 0;font-size:30px;font-weight:500;color:#7C756A}
+.fm h1{margin:2px 0 0;font-size:122px;line-height:1.12;font-weight:700;color:var(--ink)}
+.fm h1 span{color:var(--red)}
+.fm .ticks{display:flex;justify-content:space-between;align-items:flex-end;width:100%;height:196px;margin-top:auto}
+.fm .ticks i{display:block;width:12px;height:100%;background:var(--red)}
+.fm .foot{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding-top:10px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--mute)}
+.fm .foot b{color:var(--ink);font-weight:700}
+@media screen and (max-width:900px){
+.fm{padding:26px 22px 20px}
+.fm .lead{font-size:17px;margin:12px 0 0}
+.fm h1{font-size:52px;line-height:1.2}
+.fm .ticks{height:250px;margin-top:30px}
+.fm .ticks i{width:10px}
+.fm .foot{font-size:11px;flex-wrap:wrap;gap:4px 14px}
+}
+</style></head><body><div id="deck"><div class="bar"><div class="grp"><span class="count"><b id="cur">1</b> / 8</span></div><div class="grp"><button id="pv">السابق</button><button id="nx">التالي</button></div></div><div class="stage"><div class="wrap" id="wrap"><div class="inner"><main class="cover">
   <aside class="side">
     <div class="who">محمود الكيلاني<em>بريزنتيشن ديزاينر</em></div>
     <div class="end">
       <div class="mark2"></div>
       <p class="kicker">عرض تقديمي</p>
-      <p class="meta">٧ شاشات · أقل من خمس دقايق</p>
+      <p class="meta">٨ شاشات · أقل من خمس دقايق</p>
     </div>
   </aside>
   <section class="field">
@@ -206,6 +224,12 @@ main:after{content:"";position:absolute;inset:0;background-image:var(--grain);op
     <h1>بريزنتيشن<br><span>كونسالتانت.</span></h1>
     <p class="sub">خطة تعلّم بـ <span class="ltr">AI</span>، من أول يوم لحد أول نتيجة.</p>
   </section>
+</main><main class="scr fm">
+  <div class="eye"><span>الوقت</span><i></i></div>
+  <p class="lead">أقل من</p>
+  <h1>خمس <span>دقايق.</span></h1>
+  <div class="ticks"><i></i><i></i><i></i><i></i><i></i></div>
+  <footer class="foot"><b>٨ شاشات</b><span class="ltr">mahmoudelkilany07@gmail.com</span></footer>
 </main><main class="scr s1">
   <div class="eye"><span>دلوقتي</span><i></i></div>
   <div class="grid">
@@ -298,7 +322,7 @@ main:after{content:"";position:absolute;inset:0;background-image:var(--grain);op
     <div><em>إيميل</em><span class="ltr">mahmoudelkilany07@gmail.com</span></div>
     <div><em>بيهانس</em><span class="ltr">behance.net/mahmoudkilany5</span></div>
   </div>
-  <footer class="foot"><b>٧ شاشات · أقل من خمس دقايق</b><span class="ltr">mahmoudelkilany07@gmail.com</span></footer>
+  <footer class="foot"><b>٨ شاشات · أقل من خمس دقايق</b><span class="ltr">mahmoudelkilany07@gmail.com</span></footer>
 </main></div></div></div></div><script>(function(){
 var deck=document.getElementById("deck"),wrap=document.getElementById("wrap");
 var slides=[].slice.call(document.querySelectorAll(".inner>main")),i=0,cur=document.getElementById("cur");
@@ -317,7 +341,7 @@ document.addEventListener("keydown",function(e){
  if(e.key===" "){e.preventDefault();show(i+1)}});
 window.addEventListener("resize",fit);
 function fromHash(){var m=/^#(\d+)$/.exec(location.hash);if(m){show(Number(m[1])-1)}}
-function boot(){fit();if(!/^#\d+$/.test(location.hash)){show(0)}else{fromHash()}}
+function boot(){fit();var m=/^#(\d+)$/.exec(location.hash);if(m){show(Number(m[1])-1)}else{show(0)}}
 window.addEventListener("load",boot);
 window.addEventListener("hashchange",fromHash);
 })();</script></body></html>
